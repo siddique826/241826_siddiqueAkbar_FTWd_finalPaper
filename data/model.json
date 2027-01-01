@@ -1,0 +1,39 @@
+{
+  "version": "logit-2",
+  "method": "logistic-regression",
+  "featureOrder": [
+    "bias",
+    "ink",
+    "fibres",
+    "gap"
+  ],
+  "transformations": {
+    "ink": "ink / 100",
+    "fibres": "fibres / 100",
+    "gap": "gap / 25"
+  },
+  "gapScale": 25,
+  "trainingBatches": "1-90 (selected via 1-75 fit / 76-90 dev)",
+  "evaluationBatches": "91-120",
+  "trainingRows": 1620,
+  "evaluationRows": 540,
+  "trainingCommand": "npm run train",
+  "w": [
+    -2.798341906666753,
+    3.7573145194124864,
+    3.385013192620148,
+    -2.330085762244831
+  ],
+  "brier": 0.1595386129288756,
+  "devComparison": {
+    "constant": {
+      "devBrier": 0.24509245541838098
+    },
+    "logit": {
+      "devBrier": 0.18463799526430325
+    },
+    "ridgeInteractionLogit": {
+      "devBrier": 0.18472423137778776
+    }
+  }
+}
