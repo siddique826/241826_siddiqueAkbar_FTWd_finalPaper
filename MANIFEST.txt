@@ -1,7 +1,7 @@
 ﻿        70  .dockerignore
       1848  .github/workflows/release.yml
         70  .gitignore
-      1879  compose.yaml
+      1893  compose.yaml
        423  data/appeal.json
     193392  data/archive.json
       3293  data/ash.json
@@ -9,8 +9,8 @@
        239  data/hearing.json
        803  data/model.json
        441  Dockerfile
-      9906  EXAM_REPORT.md
-    321859  EXAM_REPORT.pdf
+     10901  EXAM_REPORT.md
+    324407  EXAM_REPORT.pdf
       6469  exports/appeal-verified.json
       4010  exports/hearing-verified.json
       2706  ops/board.json

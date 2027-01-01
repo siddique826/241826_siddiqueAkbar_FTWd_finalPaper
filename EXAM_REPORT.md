@@ -97,7 +97,16 @@
 - **`npm test`:** **32 / 32 passed**, `0` failed (`891.9 ms`).
 - **Flood Rehearsal & Replay:** `exports/hearing-verified.json` (`7` events, `Published`); replay `v3` = `Disputed` (8/2), `v7` = `Affirmed` (4/1).
 - **Ash Copy Rehearsal & Replay:** `exports/appeal-verified.json` (`10` events, `Published`); replay `v7` = `Conflict` (0/0), `v8` = `Affirmed` (1/1), `v10` = `Affirmed` (1/1).
-- **Load Test (`npm run load`):** `{ ok: 300, failed: 0, p95ms: 21.07 }` (well under 500 ms target).
+- **Load Test (`npm run load`):** Single-process `{ ok: 300, failed: 0, p95ms: 21.07 }` (well under 500 ms target).
+- **Live Docker Compose Verification (7 containers: `db`, `cache`, `east`, `west`, `edge`, `prometheus`, `grafana`):**
+  - `compose.yaml` parameterized `edge` port via `${EDGE_PORT:-8080}` (used `8088` locally due to Windows reserved port `8080`).
+  - **NGINX Load Balancing (`X-Node`):** Exact 50/50 split (`91b6c40eb6fe`: `6/12`, `b73ecff69a95`: `6/12`).
+  - **PostgreSQL + Redis Network Rehearsal:** `folio-1798784802340 Published 7`.
+  - **Healthy Network Load Test:** `{ ok: 300, failed: 0, p95ms: 18.56 }`.
+  - **Prometheus Targets (`up{job="palimpsest"}`):** `east:3000 = 1`, `west:3000 = 1`.
+  - **Redis Cache (`palimpsest_cache_reads_total`):** `hit = 296`, `miss = 5` (**98.3% hit ratio**).
+  - **Lost-Replica Failover (`docker compose stop west`):** Load test `{ ok: 300, failed: 0, p95ms: 29.24 }`, rehearsal `folio-1798784857743 Published 7`.
+  - **Recovery (`docker compose start west`):** Balanced traffic restored (`91b6c40eb6fe`: `5/10`, `b73ecff69a95`: `5/10`).
 
 ---
 
