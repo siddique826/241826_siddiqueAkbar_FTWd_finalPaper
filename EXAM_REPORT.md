@@ -110,7 +110,16 @@
 
 ---
 
-## 6. Clean Launch Commands
+## 6. Repository, CI/CD & Live Docker Links
+
+- **Private GitHub Repository:** https://github.com/siddique826/241826_siddiqueAkbar_FTWd_finalPaper (`main`, tags `v1.0.0`, `v1.1.0`)
+- **GitHub Actions Workflow (`Archive`):** https://github.com/siddique826/241826_siddiqueAkbar_FTWd_finalPaper/actions/runs/53101207915
+- **Live Docker Compose URLs (Local Lab Stack):**
+  - Application (NGINX Load Balancer): `http://127.0.0.1:8088/` (default `${EDGE_PORT:-8080}`)
+  - Grafana Dashboard (`Palimpsest | Network`): `http://127.0.0.1:3100/` (`admin` + `GRAFANA_PASSWORD` from local `.env`)
+  - Prometheus Metrics: `http://127.0.0.1:9090/`
+
+## 7. Clean Launch Commands
 
 ```powershell
 npm ci
